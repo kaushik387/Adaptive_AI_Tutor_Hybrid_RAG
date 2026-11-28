@@ -6,7 +6,7 @@ Everything runs locally on one GPU with open weight models. No API key or hosted
 
 This repository holds the final implementation (v4), the code modules, the evaluation results and a demo video. The project was built and tested on Kaggle (GPU T4).
 
-**Authors:** Kaushik Bhattacharyya and Sayan Mitra, MSc Data Science, University of Kalyani
+**Author:** Kaushik Bhattacharyya , MSc Data Science, University of Kalyani
 
 ---
 
