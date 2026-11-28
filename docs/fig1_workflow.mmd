@@ -1,0 +1,95 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Liberation Sans, Helvetica, sans-serif", "fontSize": "18px", "primaryTextColor": "#000000", "lineColor": "#222222", "clusterBkg": "#FFFFFF", "clusterBorder": "#444444", "edgeLabelBackground": "#FFFFFF", "titleColor": "#000000"}, "flowchart": {"curve": "linear", "htmlLabels": true, "nodeSpacing": 45, "rankSpacing": 55, "padding": 18, "wrappingWidth": 400}}}%%
+flowchart TB
+
+  %% ---------------- PHASE 1 ----------------
+  subgraph P1["<b>Phase 1 &nbsp;Problem framing</b>"]
+    direction LR
+    A1["<b>Research gap</b><br/>study material is static,<br/>no link from answers to practice"]
+    A2["<b>Objectives RO1 to RO6</b><br/>Research questions RQ1 to RQ6"]
+    A3["<b>Literature review</b><br/>RAG, question generation,<br/>answer grading, adaptive learning"]
+    A1 --> A2 --> A3
+  end
+
+  %% ---------------- PHASE 2 ----------------
+  subgraph P2["<b>Phase 2 &nbsp;System design and implementation (open weight models, no hosted API)</b>"]
+    direction TB
+
+    subgraph ROW1[" "]
+      direction LR
+      B1["<b>Upload document</b><br/>PDF, DOCX, PPTX,<br/>XLSX, CSV, image"]
+      B2["<b>Extraction + OCR</b><br/>Qwen2.5-VL rescue<br/>for scanned pages"]
+      B3["<b>Chunk 600 / 100</b><br/>BGE embeddings<br/>FAISS + BM25 index"]
+      B4["<b>Hybrid retrieval</b><br/>+ cross encoder<br/>rerank (top 5)"]
+      B5["<b>Qwen2.5-3B, 4 bit</b><br/>cited answer<br/>(page numbers)"]
+      B1 --> B2 --> B3 --> B4 --> B5
+    end
+
+    T1["<b>Topic clusters</b><br/>(KMeans, 15)"]
+
+    subgraph ROW2[" "]
+      direction LR
+      C1["<b>Question generation</b><br/>open + MCQ,<br/>base or LoRA adapters"]
+      C2["<b>Quality gates</b><br/>format, options,<br/>solver check"]
+      C3["<b>Semantic marking</b><br/>MiniLM + concepts<br/>+ LLM judge"]
+      C4["<b>Mastery tracker</b><br/>LangGraph controller<br/>topic + difficulty"]
+      C1 --> C2 -->|learner answers| C3 --> C4
+      C4 -->|next topic and difficulty| C1
+    end
+
+    ROW1 --> T1
+    T1 -->|chunks of the chosen topic| ROW2
+  end
+
+  %% ---------------- PHASE 3 ----------------
+  subgraph P3["<b>Phase 3 &nbsp;Stage by stage experimental evaluation (one document, 941 chunks)</b>"]
+    direction TB
+
+    subgraph ROW3[" "]
+      direction LR
+      D1["<b>RQ1 Retrieval</b><br/>Hit@k, Recall@5,<br/>MRR, nDCG<br/>dense | BM25 | hybrid | +rerank"]
+      D2["<b>RQ2 RAG answers</b><br/>correctness, 3 arms<br/>NLI faithfulness<br/>2 repeated runs"]
+      D3["<b>RQ3 Questions</b><br/>validity, relevance<br/>answerability<br/>MCQ key checks"]
+      D4["<b>RQ4 Marking</b><br/>band accuracy, kappa<br/>macro F1, AUC<br/>consistency, gaming"]
+      D5["<b>RQ5 Adaptation</b><br/>ZPD hit rate<br/>difficulty shift<br/>simulated learners"]
+      D1 ~~~ D2 ~~~ D3 ~~~ D4 ~~~ D5
+    end
+
+    subgraph ROW4[" "]
+      direction LR
+      E1["<b>RQ6 Efficiency and failures</b><br/>latency per stage, OCR time,<br/>question rejection rate, evidence gaps"]
+      E2["<b>Findings, limitations,<br/>recommended fixes</b>"]
+      E1 --> E2
+    end
+
+    ROW3 ~~~ ROW4
+  end
+
+  P1 --> P2 --> P3
+
+  %% ---------------- SOLID COLOURS ----------------
+  classDef frame  fill:#FFD966,stroke:#7F6000,stroke-width:2px,color:#000000;
+  classDef ingest fill:#9FC5E8,stroke:#1F4E79,stroke-width:2px,color:#000000;
+  classDef answer fill:#93C47D,stroke:#274E13,stroke-width:2px,color:#000000;
+  classDef qgen   fill:#F6B26B,stroke:#7F3F00,stroke-width:2px,color:#000000;
+  classDef mark   fill:#E06666,stroke:#660000,stroke-width:2px,color:#000000;
+  classDef adapt  fill:#B4A7D6,stroke:#20124D,stroke-width:2px,color:#000000;
+  classDef grey   fill:#CCCCCC,stroke:#434343,stroke-width:2px,color:#000000;
+  classDef result fill:#FFD966,stroke:#7F6000,stroke-width:3px,color:#000000;
+
+  class A1,A2,A3 frame;
+  class B1,B2,B3,T1,D1 ingest;
+  class B4,B5,D2 answer;
+  class C1,C2,D3 qgen;
+  class C3,D4 mark;
+  class C4,D5 adapt;
+  class E1 grey;
+  class E2 result;
+
+  style P1 fill:#FFFFFF,stroke:#444444,stroke-width:2px,stroke-dasharray:8 5
+  style P2 fill:#FFFFFF,stroke:#444444,stroke-width:2px,stroke-dasharray:8 5
+  style P3 fill:#FFFFFF,stroke:#444444,stroke-width:2px,stroke-dasharray:8 5
+  style ROW1 fill:none,stroke:none
+  style ROW2 fill:none,stroke:none
+  style ROW3 fill:none,stroke:none
+  style ROW4 fill:none,stroke:none
+

@@ -1,0 +1,29 @@
+# Core (torch with CUDA should already be installed on a GPU machine)
+torch
+transformers
+accelerate
+peft
+bitsandbytes
+
+# Retrieval and embeddings
+sentence-transformers
+faiss-cpu
+rank-bm25
+scikit-learn
+scipy
+nltk
+
+# Orchestration and UI
+langgraph
+langchain-core
+gradio
+
+# Document loaders
+pymupdf
+python-docx
+python-pptx
+openpyxl
+xlrd
+pandas
+pytesseract
+Pillow
